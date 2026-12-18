@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal profile card for Shivam Singh">
+  <title>Shivam Singh | Software Engineer</title>
+  <style>
+    /* Color variables make each theme easy to update in one place. */
+    :root {
+      --page-background: #f3f6fc;
+      --card-background: #ffffff;
+      --text-color: #1d2939;
+      --muted-text: #526077;
+      --border-color: #d9e1ee;
+      --badge-background: #e8eefc;
+      --badge-text: #304d9e;
+      --button-background: #2f5bd3;
+      --button-text: #ffffff;
+      --button-hover: #2449ad;
+      --secondary-hover: #eef2f8;
+      --shadow-color: rgba(34, 52, 84, 0.16);
+      --focus-ring: #f28c28;
+      --page-gradient: linear-gradient(135deg, #f7f9ff 0%, #eef5ff 48%, #f9f4ff 100%);
+      --glow-one: rgba(109, 93, 252, 0.18);
+      --glow-two: rgba(29, 166, 216, 0.14);
+      --glow-three: rgba(242, 140, 40, 0.10);
+    }
+
+    [data-theme="dark"] {
+      --page-background: #111827;
+      --card-background: #1f2937;
+      --text-color: #f8fafc;
+      --muted-text: #c2ccda;
+      --border-color: #465367;
+      --badge-background: #273a63;
+      --badge-text: #d8e4ff;
+      --button-background: #86a8ff;
+      --button-text: #10224f;
+      --button-hover: #aac1ff;
+      --secondary-hover: #2c3a4f;
+      --shadow-color: rgba(0, 0, 0, 0.35);
+      --focus-ring: #ffd166;
+      --page-gradient: linear-gradient(135deg, #101827 0%, #17233a 48%, #1d1932 100%);
+      --glow-one: rgba(109, 93, 252, 0.22);
+      --glow-two: rgba(29, 166, 216, 0.16);
+      --glow-three: rgba(255, 209, 102, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 3vw, 3rem) clamp(0.75rem, 3vw, 2rem);
+      overflow-x: hidden;
+      isolation: isolate;
+      background: var(--page-gradient);
+      color: var(--text-color);
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* These shapes add depth only; they are ignored by assistive technology. */
+    .background-glows {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .glow {
+      position: absolute;
+      width: clamp(260px, 38vw, 680px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.9;
+    }
+
+    .glow-one { top: -18%; left: -10%; background: var(--glow-one); }
+    .glow-two { right: -12%; bottom: -22%; background: var(--glow-two); }
+    .glow-three { top: 38%; left: 42%; background: var(--glow-three); }
+
+    .profile-card {
+      width: min(100%, 420px);
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid var(--border-color);
+      border-radius: clamp(20px, 2.5vw, 28px);
+      background: var(--card-background);
+      box-shadow: 0 16px 40px var(--shadow-color);
+      text-align: center;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: card-fade-in 0.5s ease-out;
+    }
+
+    /* A subtle entrance keeps the first view feeling polished. */
+    @keyframes card-fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* The avatar uses text and a gradient, so no image file is needed. */
+    .avatar {
+      width: clamp(82px, 12vw, 128px);
+      height: clamp(82px, 12vw, 128px);
+      display: grid;
+      place-items: center;
+      margin: 8px auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6d5dfc, #1da6d8);
+      color: white;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .theme-button {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-color);
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+
+    .role {
+      margin: 8px 0 14px;
+      color: var(--button-background);
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 700;
+    }
+
+    .bio {
+      margin: 0 auto 24px;
+      color: var(--muted-text);
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-badge {
+      padding: clamp(0.38rem, 0.7vw, 0.5rem) clamp(0.65rem, 1vw, 0.8rem);
+      border-radius: 999px;
+      background: var(--badge-background);
+      color: var(--badge-text);
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      font-weight: 700;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: -8px 0 24px;
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      color: var(--button-background);
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.3s ease;
+    }
+
+    .social-link:hover { background: var(--secondary-hover); transform: translateY(-2px); }
+    .social-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+    .social-link svg { width: 21px; height: 21px; fill: currentColor; }
+
+    .copy-button {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--button-background);
+      color: var(--button-text);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover { transform: translateY(-2px); }
+    .theme-button:hover { background: var(--secondary-hover); }
+    .copy-button:hover { background: var(--button-hover); }
+    button:active { transform: translateY(0); }
+    button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+    /* This message is visually quiet but is also announced to screen readers. */
+    .toast {
+      position: fixed;
+      z-index: 2;
+      bottom: 24px;
+      left: 50%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--text-color);
+      color: var(--card-background);
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 360px) {
+      .avatar { margin-top: 16px; }
+    }
+
+    /* On wide screens, the profile summary and details sit side by side. */
+    @media (min-width: 900px) {
+      .profile-card {
+        width: min(calc(100% - 4rem), 860px);
+        display: grid;
+        grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 4.5rem);
+        text-align: left;
+      }
+
+      .profile-summary { text-align: center; }
+      .avatar { margin: 8px auto 20px; }
+      .bio { margin: 0 0 24px; }
+      .skills, .social-links { justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glows" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+  </div>
+
+  <main class="profile-card">
+    <button class="theme-button" id="themeButton" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+    <section class="profile-summary" aria-label="Profile summary">
+      <div class="avatar" role="img" aria-label="Shivam Singh initials">SS</div>
+      <h1>Shivam Singh</h1>
+      <p class="role">Software Engineer</p>
+    </section>
+    <section class="profile-details" aria-label="Profile details">
+      <p class="bio">I enjoy turning practical ideas into clean, useful software. I’m always ready to learn, build, and improve.</p>
+      <ul class="skills" aria-label="Skills">
+        <li class="skill-badge">C++</li>
+        <li class="skill-badge">Node.js</li>
+        <li class="skill-badge">React</li>
+      </ul>
+      <nav class="social-links" aria-label="Social profiles">
+        <a class="social-link" href="https://github.com/shivvomic" target="_blank" rel="noopener noreferrer" aria-label="Shivam Singh on GitHub" title="Shivam Singh on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.6 22c.6.1.8-.3.8-.6v-2.2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .7Z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/shivam-singh-40600a344/" target="_blank" rel="noopener noreferrer" aria-label="Shivam Singh on LinkedIn" title="Shivam Singh on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3h-17A1.5 1.5 0 0 0 2 4.5v15A1.5 1.5 0 0 0 3.5 21h17a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 20.5 3ZM8 18H5V9h3v9ZM6.5 7.7A1.7 1.7 0 1 1 6.5 4a1.7 1.7 0 0 1 0 3.7ZM19 18h-3v-4.4c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4V18h-3V9h2.9v1.2h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.6 2 3.6 4.7V18Z"/></svg>
+        </a>
+      </nav>
+      <button class="copy-button" id="copyButton" type="button">Copy Email</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const themeButton = document.getElementById('themeButton');
+    const copyButton = document.getElementById('copyButton');
+    const toast = document.getElementById('toast');
+    const emailAddress = 'shivam@example.com';
+    let toastTimer;
+
+    // Apply a theme and keep the button's icon and label in sync.
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === 'dark';
+      themeButton.textContent = isDark ? '☀' : '☾';
+      themeButton.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+
+    // Use a saved choice first; otherwise follow the device preference.
+    function loadTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('profile-theme');
+      } catch (error) {
+        // Storage can be unavailable in some privacy settings.
+        console.warn('Could not read the saved theme.', error);
+      }
+      const devicePrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(savedTheme || (devicePrefersDark ? 'dark' : 'light'));
+    }
+
+    themeButton.addEventListener('click', function () {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(nextTheme);
+      try {
+        localStorage.setItem('profile-theme', nextTheme);
+      } catch (error) {
+        // The selected theme still works for this visit if saving is blocked.
+        console.warn('Could not save the selected theme.', error);
+      }
+    });
+
+    // Show confirmation briefly after a successful copy operation.
+    function showToast(message) {
+      clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 2200);
+    }
+
+    // The fallback supports browsers where the modern clipboard API is unavailable.
+    async function copyEmail() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailAddress);
+        } else {
+          const temporaryInput = document.createElement('textarea');
+          temporaryInput.value = emailAddress;
+          temporaryInput.setAttribute('readonly', '');
+          temporaryInput.style.position = 'fixed';
+          temporaryInput.style.opacity = '0';
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const didCopy = document.execCommand('copy');
+          temporaryInput.remove();
+          if (!didCopy) {
+            throw new Error('The browser did not copy the email address.');
+          }
+        }
+        showToast('Email copied!');
+      } catch (error) {
+        showToast("Couldn't copy, please try again");
+        console.warn('Could not copy the email address.', error);
+      }
+    }
+
+    copyButton.addEventListener('click', copyEmail);
+    loadTheme();
+  </script>
+</body>
+</html>
