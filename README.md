@@ -4,7 +4,7 @@ A responsive personal profile card built as a single, standalone HTML file.
 
 ## Live demo
 
-[https://shivvomic.github.io/profile-card/](https://YOUR-USERNAME.github.io/profile-card/)
+[http://shivvomic.me/profile-card/)
 
 ## Features
 
